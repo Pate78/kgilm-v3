@@ -1,0 +1,96 @@
+{
+  "sportsclubs": [
+    {
+      "id": "1",
+      "name": "Kuukka Gunners",
+      "teams": [
+        {
+          "id": 1,
+          "name": "Kuukka Gunners 1",
+          "players": [
+            {
+              "id": 1,
+              "name": "Ilkka",
+              "age": 25
+            },
+            {
+              "id": 2,
+              "name": "Martti",
+              "age": 30
+            },
+            {
+              "id": 3,
+              "name": "Kimmo",
+              "age": 35
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Kuukka Gunners 2",
+          "players": [
+            {
+              "id": 1,
+              "name": "Timo",
+              "age": 25
+            },
+            {
+              "id": 2,
+              "name": "Petri",
+              "age": 30
+            },
+            {
+              "id": 3,
+              "name": "Jaakko",
+              "age": 35
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "id": 1,
+      "name": "Ilkka",
+      "age": 25,
+      "teamId": 1,
+      "sportsclubId": "1"
+    },
+    {
+      "id": 2,
+      "name": "Martti",
+      "age": 30,
+      "teamId": 1,
+      "sportsclubId": "1"
+    },
+    {
+      "id": 3,
+      "name": "Kimmo",
+      "age": 35,
+      "teamId": 1,
+      "sportsclubId": "1"
+    },
+    {
+      "id": 4,
+      "name": "Timo",
+      "age": 25,
+      "teamId": 2,
+      "sportsclubId": "1"
+    },
+    {
+      "id": 5,
+      "name": "Petri",
+      "age": 30,
+      "teamId": 2,
+      "sportsclubId": "1"
+    },
+    {
+      "id": 6,
+      "name": "Jaakko",
+      "age": 35,
+      "teamId": 2,
+      "sportsclubId": "1"
+    }
+  ]
+}

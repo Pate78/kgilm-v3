@@ -1,0 +1,3 @@
+{
+  "/sportsclubs/:sportsclubId/teams/:teamId/players": "/teams/:teamId/players"
+}

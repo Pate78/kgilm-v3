@@ -1,0 +1,31 @@
+h1 {
+  color: green;
+  font-style: italic;
+}
+thead {
+  background-color: rgb(206, 205, 205);
+}
+
+.playerRow {
+  background-color: rgb(241, 240, 240);
+}
+
+.error {
+  color: red;
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.success {
+  color: green;
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
