@@ -4,9 +4,9 @@ import axios from 'axios'
 import teamService from '../services/team'
 import Notification from './Notification'
 
-const Team = ({ team, sportsclubId }) => {
+const Team = ({ players }) => {
   //const { players } = props // Destrukturointi
-  const [players, setPlayers] = useState([])
+  const [teamPlayers, setTeamPlayers] = useState(players)
   const [newPlayer, setNewPlayer] = useState({})
   const [notificationMessage, setNotificationMessage] = useState(null)
   const [notificationType, setNotificationType] = useState(null) // 'error' or 'success'
@@ -17,7 +17,7 @@ const Team = ({ team, sportsclubId }) => {
     teamService
       .getAll()
       .then(initialPlayers => {
-        setPlayers(initialPlayers)
+        setTeamPlayers(initialPlayers)
       })
       .catch(error => {
         console.error("Error fetching players:", error)
@@ -36,7 +36,7 @@ const Team = ({ team, sportsclubId }) => {
     //   .catch(error => {
     //     console.error("Error fetching players:", error)
     //   })
-  }, [team.id])
+  }, [players]) // Refetch players when the players prop changes
 
   // team.players.map((player) => console.log(`komponentti Teams, player ${player.name}`))
   const addPlayer = (event) => {
@@ -45,8 +45,9 @@ const Team = ({ team, sportsclubId }) => {
     const playerObject = {
       name: newPlayer.name,
       age: parseInt(newPlayer.age),
-      teamId: team.id,
-      sportsclubId: sportsclubId  // Using the sportsclubId passed as a prop
+      // Toteutetaan tulevaisuudessa, kun on useampia joukkueita
+      //teamId: team.id,
+      //sportsclubId: sportsclubId  // Using the sportsclubId passed as a prop
     }
     teamService
       .create(playerObject)
@@ -105,7 +106,7 @@ const Team = ({ team, sportsclubId }) => {
   return (
     // <> </>
     <div>
-      <b>{team.name}</b>
+      <b>Pelaajat</b>
       <div><Notification notificationMessage={notificationMessage} notificationType={notificationType} /></div>
       <div>Pelaajat:
         <table className='playerTable'><thead><tr><td>Nimi</td><td>Ikä</td></tr></thead>

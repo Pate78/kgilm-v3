@@ -41,7 +41,8 @@ const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 // }
 
 const App = () => {
-  const [sportsclubs, setSportsclubs] = useState([])
+  // Käytetään joskus tulevaisuudessa jos tulee useampia joukkueita.
+  //const [sportsclubs, setSportsclubs] = useState([])
   const [players, setPlayers] = useState([])
   const [newPlayer, setNewPlayer] = useState()
   //Näytettävien elementtien filtteröinti
@@ -49,13 +50,13 @@ const App = () => {
   useEffect(() => {
     console.log('effect')
     axios
-      .get('http://localhost:3001/sportsclubs')
+      .get('http://localhost:3001/api/tiimi')
       .then(response => {
         console.log('promise fulfilled')
-        setSportsclubs(response.data)
+        setPlayers(response.data)
       })
   }, [])
-  console.log('render', sportsclubs.length, 'sportsclubs', sportsclubs)
+  console.log('render', players.length, 'players', players)
   
   // const handleAddplayer = () => {
   //   console.log('clicked')
@@ -70,7 +71,7 @@ const App = () => {
       age: newPlayer.age
     }
     axios
-      .post('http://localhost:3001/sportsclubs', playerObject)
+      .post('http://localhost:3001/api/tiimi', playerObject)
       .then(response => {
       console.log(response)
     })
@@ -89,7 +90,7 @@ const App = () => {
   return (
     <div>
       <h1>Greetings</h1>
-        <Sportsclubs sportsclubs={sportsclubs} />
+      <Team players={players} />
         {/* <form onSubmit={addPlayer}>
           <input type="text" name="name" placeholder="Name" onChange={handlePlayerNameChange} />
           <input type="text" name="age" placeholder="Age" onChange={handlePlayerAgeChange} />
