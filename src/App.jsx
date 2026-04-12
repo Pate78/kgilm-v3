@@ -6,6 +6,8 @@ import Teams from './components/Teams'
 import axios from 'axios'
 import Sportsclubs from './components/Sportsclubs'
 import Footer from './components/Footer'
+import SigninForm from './components/Signinform'
+import Notification from './components/Notification'
 
 // const Team = ({ players }) => {
 //   //const { players } = props // Destrukturointi
@@ -45,6 +47,9 @@ const App = () => {
   //const [sportsclubs, setSportsclubs] = useState([])
   const [players, setPlayers] = useState([])
   const [newPlayer, setNewPlayer] = useState()
+  const [showSigninForm, setShowSigninForm] = useState(false)
+  const [notificationMessage, setNotificationMessage] = useState(null)
+  const [notificationType, setNotificationType] = useState(null) // 'error' or 'success'
   //Näytettävien elementtien filtteröinti
   // const [showAll, setShowAll] = useState(true) 
   useEffect(() => {
@@ -87,9 +92,24 @@ const App = () => {
     setNewPlayer({ ...newPlayer, age: event.target.value })
   }
 
+  const toggleSigninForm = () => {
+    setShowSigninForm(!showSigninForm)
+  }
+
   return (
     <div>
       <h1>Greetings</h1>
+      <Notification message={notificationMessage} type={notificationType} />
+      <Button onClick={toggleSigninForm} text={showSigninForm ? 'Hide Signin Form' : 'Show Signin Form'} />
+      {showSigninForm && (
+        <SigninForm
+          players={players}
+          setPlayers={setPlayers}
+          notificationMessage={notificationMessage}
+          setNotificationMessage={setNotificationMessage}
+          notificationType={notificationType}
+          setNotificationType={setNotificationType} />
+      )}
       <Team players={players} />
         {/* <form onSubmit={addPlayer}>
           <input type="text" name="name" placeholder="Name" onChange={handlePlayerNameChange} />
