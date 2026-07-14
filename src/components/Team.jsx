@@ -47,7 +47,7 @@ const Team = ({ players, setNotificationMessage, setNotificationType }) => {
     <div>
       <b>Pelaajat</b>
       <div>Pelaajat:
-        <table className='playerTable'><thead><tr><td>Nimi</td><td>Ikä</td></tr></thead>
+        <table className='playerTable'><thead><tr><td>Nimi</td><td>Pelinumero</td><td>Ikä</td><td>Paidan koko</td><td>Shortsien koko</td><td>Sukan koko</td><td>Sallittu tallentaa tiedot</td><td>Kuvauslupa</td><td>Huoltaja sallii tietojen tallennuksen</td></tr></thead>
           <tbody>
             {players.map((player) => ( 
               <Player key={player.id} player={player} />

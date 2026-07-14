@@ -4,11 +4,32 @@ const Player = ({ player }) => {
   return (
     <tr className='playerRow' key={player.id}>
       <td>
-        {player.name}
+        {player.firstName} {player.surName}
       </td>
-      <td >
+      <td>
+        {player.playerNumber}
+      </td>
+      <td>
         {player.age}
-      </td> 
+      </td>
+      <td>
+        {player.shirtSize}
+      </td>
+      <td>
+        {player.shortSize}
+      </td>
+      <td>
+        {player.sockSize}
+      </td>
+      <td>
+        {player.playerPermitToSaveData ? 'Kyllä' : 'Ei'}
+      </td>
+      <td>
+        {player.photoPermission ? 'Kyllä' : 'Ei'}
+      </td>
+      <td>
+        {player.guardianPlayerPermitToSaveData ? 'Kyllä' : 'Ei'}
+      </td>
     </tr>
   )
 }

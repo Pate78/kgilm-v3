@@ -55,7 +55,7 @@ const App = () => {
   useEffect(() => {
     console.log('effect')
     axios
-      .get('http://localhost:3001/api/tiimi')
+      .get('/api/tiimi')
       .then(response => {
         console.log('promise fulfilled')
         setPlayers(response.data)
@@ -76,7 +76,7 @@ const App = () => {
       age: newPlayer.age
     }
     axios
-      .post('http://localhost:3001/api/tiimi', playerObject)
+      .post('/api/tiimi', playerObject)
       .then(response => {
       console.log(response)
     })
